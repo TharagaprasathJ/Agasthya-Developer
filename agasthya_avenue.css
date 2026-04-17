@@ -1,0 +1,1579 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+h2, h3, h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Header and Navigation Bar */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.logo img {
+    height: 100px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: #54246C;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #f7bb8d;
+}
+
+/* Corrected Dropdown Menu Styles */
+.dropdown {
+    position: relative;
+}
+
+.dropdown > a {
+    display: flex;
+    align-items: center;
+}
+
+.dropdown > a i {
+    margin-left: 8px;
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+}
+
+.dropdown:hover > a i.fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    padding: 0 15px;
+}
+
+.dropdown-menu a {
+    font-weight: 400;
+    color: #555;
+    white-space: nowrap;
+    padding: 1px 10px;
+    border-radius: 4px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f7bb8d;
+    color: #54246C;
+}
+
+/* Submenu/Second-level Dropdown */
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dropdown-submenu > a i {
+    margin-left: 8px;
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-submenu:hover > a i.fa-chevron-right {
+    transform: rotate(90deg);
+}
+
+.dropdown-menu-sub {
+    display: none;
+    position: absolute;
+    top: -10px;
+    left: 100%;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.dropdown-submenu:hover > .dropdown-menu-sub {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* ------------------------------------------- */
+/* Mobile Responsive Styles          */
+/* ------------------------------------------- */
+
+/* Hamburger Menu Icon */
+.menu-toggle {
+    display: none; /* Hide by default on desktop */
+    font-size: 2em;
+    cursor: pointer;
+    color: #54246C;
+}
+
+/* Media query for screens smaller than 900px */
+@media (max-width: 900px) {
+    /* Header layout for mobile */
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo img {
+        height: 70px;
+    }
+
+    /* Show hamburger menu */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Hide the desktop navigation menu initially */
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        display: none; /* Hide the menu by default */
+        text-align: center;
+        padding: 10px 0;
+        transition: transform 0.3s ease-in-out;
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    .navbar.active {
+        display: block; /* Show menu when active */
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Navigation list for mobile */
+    .navbar ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .navbar li {
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .navbar a {
+        display: block;
+        padding: 15px 20px;
+        width: 100%;
+        text-align: left;
+    }
+
+    .navbar li:last-child {
+        border-bottom: none;
+    }
+
+    /* Mobile Dropdown styles */
+    .dropdown > a {
+        justify-content: space-between; /* Align icon to the right */
+        padding-right: 20px; /* Add padding to the right for the chevron icon */
+    }
+
+    .dropdown-menu {
+        position: static; /* Position normally within the flow */
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        background-color: #f9f9f9;
+        display: none; /* Hide mobile dropdowns by default */
+    }
+
+    .dropdown-menu.active {
+        display: block; /* Show when active */
+    }
+
+    .dropdown-menu li {
+        padding: 0;
+    }
+
+    .dropdown-menu a {
+        padding: 10px 40px; /* Indent sub-items */
+        background-color: #f9f9f9;
+    }
+
+    .dropdown-submenu {
+        position: static;
+    }
+
+    .dropdown-menu-sub {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        background-color: #eee;
+        display: none;
+    }
+
+    .dropdown-menu-sub.active {
+        display: block;
+    }
+
+    .dropdown-menu-sub a {
+        padding: 10px 60px; /* Further indent sub-items */
+    }
+
+    /* Change chevron direction for mobile */
+    .dropdown > a i.fa-chevron-down {
+        transform: none !important;
+    }
+
+    /* Active state for mobile dropdown toggles */
+    .dropdown.active > a i.fa-chevron-down {
+        transform: rotate(180deg) !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f0f7;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    padding: 60px 0;
+}
+
+h2, h3 {
+    color: #4b2c6b;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Anbu Avenue Introduction Section */
+.anbu-avenue-intro .container {
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.anbu-avenue-intro .image-container {
+    flex: 1;
+    margin-right: 30px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.anbu-avenue-intro .image-container img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.anbu-avenue-intro .text-content {
+    flex: 1;
+}
+
+.anbu-avenue-intro h2 {
+    font-size: 2.5em;
+    text-align: left;
+    margin-top: 0;
+}
+
+.anbu-avenue-intro p {
+    color: #6a408b;
+}
+
+.anbu-avenue-intro .image-navigation {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+}
+
+.anbu-avenue-intro .image-navigation span {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2em;
+}
+
+.anbu-avenue-intro .image-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+}
+
+.anbu-avenue-intro .image-dots span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.anbu-avenue-intro .image-dots span.active {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Layout and Features Section */
+.layout-features .container {
+    display: flex;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.layout-features .layout-image {
+    flex: 0 0 50%;
+    margin-right: 30px;
+}
+
+.layout-features .layout-image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    height: auto;
+}
+
+.layout-features .features-text {
+    flex: 1;
+    color: #6a408b;
+}
+
+.layout-features h3 {
+    font-size: 1.8em;
+    text-align: left;
+    color: #4b2c6b;
+    margin-top: 0;
+}
+
+.layout-features ul {
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.layout-features li {
+    margin-bottom: 8px;
+}
+
+.layout-features .login-btn {
+    background-color: #4b2c6b;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.layout-features .login-btn:hover {
+    background-color: #6a408b;
+}
+
+.layout-features .regulatory-logos {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.layout-features .regulatory-logos img {
+    height: 175px;
+    padding-left:123px;
+}
+
+/* Villa Plans Section */
+.villa-plans {
+    background-color: #f7f0f7;
+    padding: 60px 0;
+    
+}
+
+.villa-plans .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+    padding-left: 384px;
+    padding-top: 50px;
+}
+
+.villa-plans .section-header h3 {
+    font-size: 2em;
+    text-align: left;
+    margin: 0;
+    color: #6a408b;
+}
+
+.villa-plans .section-header a {
+    color: #4b2c6b;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.villa-plans .section-header a:hover {
+    background-color: #d1c5d1;
+}
+
+.villa-plans .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+
+
+
+.villa-plan .plan-grids {
+    display: ruby;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+
+    padding-left: auto;
+    padding-right: auto;
+}
+
+
+
+
+
+
+
+
+
+
+.center{
+    text-align: center;
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #54246C;
+    margin-bottom: 20px;
+    /* display: inline-block; */
+}
+
+
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    /* text-align: center; */
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #4b0082; /* Dark purple for the heading */
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+.video-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative; /* Needed for the aspect ratio trick */
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio (9 / 16 * 100) */
+    height: 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.villa-plans .plan-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.villa-plans .plan-card .image-wrapper {
+    position: relative;
+}
+.villas-link{
+     /* position: absolute; */
+     text-align: right;
+    background-color: #f48c3c;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+
+}
+.villa-plans .plan-card img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.villa-plans .plan-card .sold-out {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff4d4d;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.villa-plans .plan-card h4 {
+    font-size: 1.5em;
+    text-align: left;
+    margin: 15px 20px 5px 20px;
+    color: #4b2c6b;
+}
+
+.villa-plans .plan-card .plan-details,
+.villa-plans .plan-card .view-specs {
+    font-size: 0.9em;
+    color: #6a408b;
+    margin: 0 20px 10px 20px;
+}
+
+/* Anbu Avenue Videos Section */
+.anbu-avenue-videos {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.anbu-avenue-videos h2 {
+    text-align: left;
+    padding: 0 20px;
+}
+
+.anbu-avenue-videos .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.anbu-avenue-videos .video-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.anbu-avenue-videos .video-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.anbu-avenue-videos .video-item img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.anbu-avenue-videos .video-item .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.anbu-avenue-videos .video-item .watch-on-youtube {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: #ff0000;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    text-decoration: none;
+}
+
+.anbu-avenue-videos .video-item.full-width .watch-on-youtube {
+    left: auto;
+    right: 10px;
+}
+
+.anbu-avenue-videos .video-item .video-actions {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    display: flex;
+    gap: 5px;
+}
+
+.anbu-avenue-videos .video-item .video-actions a {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* Amenities & Gallery Preview Section */
+.amenities-gallery {
+    padding: 60px 0;
+    background-color: #f7f0f7;
+}
+
+.amenities-gallery h3 {
+    text-align: left;
+    padding: 0 20px;
+    margin-bottom: 20px;
+}
+
+.amenities-gallery .location-map {
+    margin-bottom: 30px;
+    padding: 0 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.amenities-gallery .location-map img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+.amenities-gallery .amenities-list {
+    list-style: none;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+    color: #6a408b;
+}
+
+.amenities-gallery .amenities-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.amenities-gallery .amenities-list li img {
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.amenities-gallery .gallery-preview {
+    margin-top: 30px;
+    padding: 0 20px;
+}
+
+.amenities-gallery .before-after-image {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.amenities-gallery .before-after-image img {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* Anbu Avenue Full Gallery Section */
+.anbu-avenue-gallery-full {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.anbu-avenue-gallery-full .gallery-images {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 20px;
+}
+
+.anbu-avenue-gallery-full .gallery-images img {
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.anbu-avenue-gallery-full .image-navigation-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.anbu-avenue-gallery-full .image-navigation-dots span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.anbu-avenue-gallery-full .image-navigation-dots span.active {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Floating Contact Button */
+.floating-contact {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #6a408b;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.floating-contact:hover {
+    background-color: #4b2c6b;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #f7f0f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    color: #4b2c6b;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.bottom-nav a:hover {
+    background-color: #e0d8e0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .anbu-avenue-intro .container,
+    .layout-features .container {
+        flex-direction: column;
+    }
+    .anbu-avenue-intro .image-container,
+    .layout-features .layout-image {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    .anbu-avenue-intro h2 {
+        text-align: center;
+    }
+    .layout-features .features-text h3 {
+        text-align: center;
+    }
+    .villa-plans .section-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .anbu-avenue-videos .video-grid {
+        grid-template-columns: 1fr;
+    }
+    .anbu-avenue-videos .video-item.full-width {
+        grid-column: auto;
+    }
+    .amenities-gallery .amenities-list {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+.anbu-avenue-gallery-full .gallery-images {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 20px;
+    /* The following lines enable smooth scrolling and hide the scrollbar */
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    animation: scroll-images 20s linear infinite; /* You can adjust the duration (e.g., 20s) to control the speed */
+    -ms-overflow-style: none; /* for Internet Explorer, Edge */
+    scrollbar-width: none; /* for Firefox */
+}
+
+/* Hide scrollbar for WebKit browsers */
+.anbu-avenue-gallery-full .gallery-images::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Container for the entire slider layout */
+.slider-container {
+  display: flex;
+  overflow-x: auto; 
+  scroll-snap-type: x mandatory; 
+  gap: 20px; 
+  padding: 20px;
+  background-color: #f0f0f0;
+}
+
+/* Individual slider item styling */
+.slider-item {
+  position: relative;
+  /*
+   * Use calc() to make two items fit perfectly with the 20px gap.
+   * On a 100% width container, this leaves 20px for the gap.
+   */
+  width: calc(50% - 10px); 
+  height: 400px;
+  flex-shrink: 0; /* Prevents items from shrinking */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  scroll-snap-align: start; 
+}
+
+/* The background image div */
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1; 
+}
+
+/* Overlay and content positioning */
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.4); 
+}
+
+.content-wrapper {
+  color: #fff;
+  padding: 20px;
+}
+
+/* Title styling */
+.content h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+/* Button styling */
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}
+
+/* Benefits Section */
+.benefits-section {
+    background-color: #54246C;
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.benefit-item {
+    color: white;
+    
+}
+
+.benefit-item img {
+    
+    padding-left: 30px;
+}
+
+.benefit-padding{
+    padding-bottom: 10px;
+
+
+}
+
+
+
+
+
+/* before and after image */
+
+style.css
+
+/* Parent container for the entire component */
+.slider-wrapper {
+	max-width: 500px;
+	margin: 20px auto;
+	text-align: center;
+}
+
+.slider-container {
+	width: 100%;
+	position: relative;
+	aspect-ratio: 1.5; /* A modern approach for responsive aspect ratio */
+	overflow: hidden;
+}
+
+/* Common styles for both images */
+.image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 50%;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+}
+
+/* Stacking order */
+.image.after { z-index: 1; }
+.image.before { z-index: 2; width: 50%; }
+
+/* Styling the native range input */
+.slider-input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	cursor: ew-resize;
+	z-index: 4;
+	
+	/* Remove default appearance */
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	outline: none;
+}
+
+/* Styling the input's thumb to act as the divider */
+.slider-input::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 6px;
+	height: 100%;
+	background-color: #fff;
+	cursor: ew-resize;
+	border-radius: 0;
+}
+
+.slider-input::-moz-range-thumb {
+	-moz-appearance: none;
+	width: 6px;
+	height: 100%;
+	background-color: #fff;
+	cursor: ew-resize;
+	border-radius: 0;
+}
+
+/* Styling the custom button */
+.slider-button {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 36px;
+	height: 36px;
+	background-color: #fff;
+	border-radius: 50%;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 4px;
+	pointer-events: none; /* Prevents the button from blocking slider events */
+}
+
+/* Styling the arrows with pseudo-elements and Unicode */
+.arrow-left::before { content: '\2B9C'; color: #555; font-size: 18px; }
+.arrow-right::before { content: '\2B9E'; color: #555; font-size: 18px; }
+
+/* Text overlays */
+.image-overlay,.promotional-text {
+	position: absolute;
+	z-index: 3;
+	padding: 8px 12px;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.5);
+	font-family: sans-serif;
+	font-size: 16px;
+	border-radius: 4px;
+}
+
+.before-text { top: 10px; left: 10px; }
+.after-text { top: 10px; right: 10px; }
+
+.promotional-text {
+	bottom: 10px;
+	right: 10px;
+	background: rgba(255, 255, 255, 0.85);
+	color: #333;
+	text-align: right;
+	line-height: 1.2;
+}
+
+.promotional-text h2 { margin: 0; font-size: 20px; }
+.promotional-text p { margin: 0; font-size: 14px; }
+
+.gallery-caption {
+	font-family: sans-serif;
+	font-size: 16px;
+	color: #333;
+	margin-top: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                             /* Auto slide 2 */
+
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* ====================================
+   A³ AVENUE CAROUSEL STYLES
+   ==================================== */
+.a3-avenue-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #f8f8f8;
+}
+
+.project-title {
+    font-family: 'Poppins', sans-serif;
+    color: #5d3f6a;
+    font-size: 2.5em;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.carousel-container {
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel-slider {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding: 20px 5%; /* Padding to show partial images at the sides */
+    box-sizing: border-box;
+    gap: 15px; /* Adjust spacing between images */
+    align-items: center;
+    width: 100%;
+}
+
+.carousel-item {
+    flex-shrink: 0;
+    width: 25%; /* Smaller width for side images */
+    height: auto;
+    max-height: 400px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    scroll-snap-align: none;
+    overflow: hidden;
+}
+
+.carousel-item.center {
+    width: 45%; /* Larger width for the center image */
+    transform: scale(1.05); /* Slightly larger */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Hide scrollbar for a cleaner look */
+.carousel-slider::-webkit-scrollbar {
+    display: none;
+}
+.carousel-slider {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* Dots navigation */
+.carousel-dots {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #d1d1d1;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+
+.dot.active {
+    background-color: #5d3f6a;
+    transform: scale(1.2);
+}
+
+
+
+.container-mx-auto{
+      
+
+    
+}
+
+
+
+
+
+
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #54246C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.bottom-nav a:hover {
+    background-color: #f48c3c;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Footer Section */
+/* Footer Styles */
+.footer {
+    background-color: #54246C;
+    color: white;
+    padding: 60px 5%;
+    font-family: 'Poppins', sans-serif;
+    
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-logo img {
+    height: 150px; /* Adjust logo size */
+    max-width: 100%;
+    padding: 20px;
+}
+
+.contact-info, .footer-tagline {
+    flex: 1;
+    min-width: 250px;
+}
+
+.contact-info h4, .footer-tagline h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.contact-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.contact-info a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #e0e0e0;
+}
+
+.contact-info i {
+    margin-right: 15px;
+    font-size: 1rem;
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+
+.footer-tagline p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    color: #54246C;
+    background-color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #f48c3c;
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 0.8rem;
+}
+
+.copyright p {
+    margin: 5px 0;
+}
+
+.copyright a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.copyright a:hover {
+    color: #e0e0e0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .contact-info, .footer-tagline {
+        text-align: center;
+    }
+    .contact-info ul {
+        text-align: left;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .copyright {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+
+

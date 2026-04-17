@@ -1,0 +1,124 @@
+style.css
+
+/* Parent container for the entire component */
+.slider-wrapper {
+	max-width: 800px;
+	margin: 20px auto;
+	text-align: center;
+}
+
+.slider-container {
+	width: 100%;
+	position: relative;
+	aspect-ratio: 1.5; /* A modern approach for responsive aspect ratio */
+	overflow: hidden;
+}
+
+/* Common styles for both images */
+.image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+}
+
+/* Stacking order */
+.image.after { z-index: 1; }
+.image.before { z-index: 2; width: 50%; }
+
+/* Styling the native range input */
+.slider-input {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	cursor: ew-resize;
+	z-index: 4;
+	
+	/* Remove default appearance */
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-color: transparent;
+	outline: none;
+}
+
+/* Styling the input's thumb to act as the divider */
+.slider-input::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 6px;
+	height: 100%;
+	background-color: #fff;
+	cursor: ew-resize;
+	border-radius: 0;
+}
+
+.slider-input::-moz-range-thumb {
+	-moz-appearance: none;
+	width: 6px;
+	height: 100%;
+	background-color: #fff;
+	cursor: ew-resize;
+	border-radius: 0;
+}
+
+/* Styling the custom button */
+.slider-button {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 36px;
+	height: 36px;
+	background-color: #fff;
+	border-radius: 50%;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 4px;
+	pointer-events: none; /* Prevents the button from blocking slider events */
+}
+
+/* Styling the arrows with pseudo-elements and Unicode */
+.arrow-left::before { content: '\2B9C'; color: #555; font-size: 18px; }
+.arrow-right::before { content: '\2B9E'; color: #555; font-size: 18px; }
+
+/* Text overlays */
+.image-overlay,.promotional-text {
+	position: absolute;
+	z-index: 3;
+	padding: 8px 12px;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.5);
+	font-family: sans-serif;
+	font-size: 16px;
+	border-radius: 4px;
+}
+
+.before-text { top: 10px; left: 10px; }
+.after-text { top: 10px; right: 10px; }
+
+.promotional-text {
+	bottom: 10px;
+	right: 10px;
+	background: rgba(255, 255, 255, 0.85);
+	color: #333;
+	text-align: right;
+	line-height: 1.2;
+}
+
+.promotional-text h2 { margin: 0; font-size: 20px; }
+.promotional-text p { margin: 0; font-size: 14px; }
+
+.gallery-caption {
+	font-family: sans-serif;
+	font-size: 16px;
+	color: #333;
+	margin-top: 10px;
+}
